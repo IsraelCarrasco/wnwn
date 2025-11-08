@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Carta de Cumpleaños 💙</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: url(".jpeg") no-repeat center center fixed;
+      background-size: cover;
+      font-family: "Poppins", sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: hidden;
+      color: #033b64;
+    }
+
+    .banner {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 2rem;
+      font-weight: bold;
+      font-style: italic;
+      color: #fff;
+      background: rgba(70, 150, 255, 0.55);
+      padding: 15px 40px;
+      border-radius: 30px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+      backdrop-filter: blur(6px);
+    }
+
+    .carousel {
+      width: 100%;
+      overflow: hidden;
+      margin-top: 40px;
+      background: rgba(210, 230, 255, 0.5);
+      padding: 20px 0;
+      backdrop-filter: blur(6px);
+      border-radius: 20px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      position: relative;
+    }
+
+    .carousel-track {
+      display: flex;
+      gap: 15px;
+      animation: scroll 40s linear infinite;
+      align-items: center;
+    }
+
+    .carousel img {
+      height: 140px;
+      width: auto;
+      object-fit: contain;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      background: rgba(255, 255, 255, 0.8);
+      flex-shrink: 0;
+      padding: 5px;
+    }
+
+    @keyframes scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .card-container {
+      margin-top: 60px;
+      width: 350px;
+      height: 260px;
+      perspective: 1000px;
+      z-index: 1;
+    }
+
+    .card {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 1.5s ease-in-out;
+      cursor: pointer;
+    }
+
+    .card.open { transform: rotateY(180deg); }
+
+    .front, .inside {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 15px;
+      backface-visibility: hidden;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      backdrop-filter: blur(8px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: rgba(70, 150, 255, 0.55);
+      color: white;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+      box-sizing: border-box;
+      padding: 12px;
+    }
+
+    .inside {
+      transform: rotateY(180deg);
+      flex-direction: column;
+      text-align: justify;
+      overflow-y: auto;
+      font-family: "Dancing Script", cursive;
+      font-size: 0.75rem;     /* 🔹 letra más pequeña */
+      line-height: 1rem;      /* 🔹 espacio más compacto */
+    }
+
+    .inside::-webkit-scrollbar { width: 6px; }
+    .inside::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.6);
+      border-radius: 10px;
+    }
+
+    button {
+      margin-top: 10px;
+      background-color: rgba(255,255,255,0.2);
+      color:#fff;
+      border:1px solid #fff;
+      padding:8px 25px;
+      border-radius:20px;
+      cursor:pointer;
+    }
+
+    .heart-game {
+      margin-top: 60px;
+      position: relative;
+      width: 150px;
+      height: 150px;
+      cursor: pointer;
+    }
+
+    svg { width: 150px; height: 150px; fill: none; stroke: #fff; stroke-width: 3; }
+
+    .fill { fill: #4db8ff; clip-path: inset(100% 0 0 0); transition: clip-path 0.12s linear; }
+
+    .popup {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      background: rgba(255,255,255,0.95);
+      color: #045;
+      padding: 40px;
+      border-radius: 25px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+      text-align: center;
+      transition: all 0.35s ease;
+      z-index: 1000;
+      width: 80%;
+      max-width: 520px;
+    }
+
+    .popup.show { transform: translate(-50%, -50%) scale(1); }
+
+    .popup button {
+      margin-top: 25px;
+      background:#4db8ff;
+      color:#fff;
+      border:none;
+      padding:10px 25px;
+      border-radius:15px;
+      cursor:pointer;
+    }
+
+    .timeline { position: relative; margin: 20px 0; padding-left: 25px; text-align: left; }
+    .timeline::before { content: ""; position: absolute; left: 10px; top: 0; bottom: 0; width: 3px; background: #4db8ff; border-radius: 2px; }
+    .event { margin-bottom: 16px; position: relative; padding-left: 15px; }
+    .event::before { content: "💙"; position: absolute; left: -20px; top: 0; font-size: 1.3rem; }
+    .event strong { color: #007acc; font-size: 1.05rem; }
+
+    .heart-float { position: fixed; bottom: 0; color: #4db8ff; font-size: 1.5rem; animation: floatUp 5s linear infinite; opacity: 0.8; z-index: 0; }
+    @keyframes floatUp { 0%{transform:translateY(0) scale(1);opacity:1}100%{transform:translateY(-120vh) scale(1.5);opacity:0} }
+
+    @media (max-width:768px){
+      .card-container{width:80%;height:230px;}
+      svg{width:120px;height:120px;}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="banner">FELIZ CUMPLEAÑOS AMOR 💙</div>
+
+  <div class="carousel">
+    <div class="carousel-track" id="carouselTrack">
+      <img src="/img/10.jpeg" alt="1">
+      <img src="/img/10.jpeg" alt="2">
+      <img src="/5.jpeg" alt="3">
+      <img src="/6.jpeg" alt="4">
+      <img src="/7.jpeg" alt="5">
+      <img src="/8.jpeg" alt="6">
+      <img src="/9.jpeg" alt="1">
+      <img src="/10.jpeg" alt="2">
+      <img src="/11.jpeg" alt="3">
+      <img src="/12.jpeg" alt="4">
+      <img src="/13.jpeg" alt="4">
+      <img src="/14.jpeg" alt="4">
+      <img src="/15.jpeg" alt="4">
+      <img src="/16.jpeg" alt="4">
+      <img src="/17.jpeg" alt="4">
+    </div>
+  </div>
+
+  <div class="card-container">
+    <div class="card" id="carta">
+      <div class="front">💌 Abrir carta</div>
+      <div class="inside" id="cartaInside">
+        💙 Hola mi flaquita preciosa 💙<br><br>
+        Sé que esto es algo diferente, algo que jamás te había hecho. Esta carta es para desearte un feliz cumpleaños, mi amor 💫<br><br>
+        Demos gracias a Dios por permitir que sigas creciendo, aprendiendo y disfrutando de esta hermosa vida.<br><br>
+        Este año fue complicado, pero aquí seguimos, juntos 💕 Te amo, eres increíble, un ser maravilloso ✨<br><br>
+        Este detalle lo hice con muchísimo amor, desde cero, solo para ti. Cuando te sientas triste, vuelve a esta página, te prometo que seguirá cambiando 🌙<br><br>
+        Feliz cumpleaños, amor mío. ¡Felices 24! 💐<br><br>
+        TE AMO TANTO, LICENCIADA 💙<br><br>
+        <em>— Con todo mi amor, Aldo 💫</em>
+        <button id="cerrar">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="heart-game" id="heartGame">
+    <svg viewBox="0 0 512 512">
+      <path class="outline" d="M471.7 73.6C439.6 41.5 393.5 32 352.9 49.5 321.3 63.2 298.4 87.8 256 135.5 213.6 87.8 190.7 63.2 159.1 49.5 118.5 32 72.4 41.5 40.3 73.6 -6.7 120.6 -9.8 205.8 49.9 264.5L256 470.6 462.1 264.5C521.8 205.8 518.7 120.6 471.7 73.6z"/>
+      <path class="fill" id="fillHeart" d="M471.7 73.6C439.6 41.5 393.5 32 352.9 49.5 321.3 63.2 298.4 87.8 256 135.5 213.6 87.8 190.7 63.2 159.1 49.5 118.5 32 72.4 41.5 40.3 73.6 -6.7 120.6 -9.8 205.8 49.9 264.5L256 470.6 462.1 264.5C521.8 205.8 518.7 120.6 471.7 73.6z"/>
+    </svg>
+  </div>
+
+  <div class="popup" id="popup">
+    <h2>💙 Nuestra historia en tu cumpleaños 💙</h2>
+    <div class="timeline">
+      <div class="event"><strong>2020</strong> — El primer cumpleaños tuyo juntos 💫</div>
+      <div class="event"><strong>2021</strong> — No se me olvida que conocí a tu papá, fue un placer 💙</div>
+      <div class="event"><strong>2022</strong> — Qué lindo fue, lleno de momentos mágicos ✨</div>
+      <div class="event"><strong>2023</strong> — Recuerdo ese collar que pude darte después de momentos difíciles 💍</div>
+      <div class="event"><strong>2024</strong> — Tuve la oportunidad de llenarte de sorpresas 🎁</div>
+      <div class="event"><strong>2025</strong> — Espero que sea el cumpleaños más hermoso de todos 💖</div>
+    </div>
+    <button id="cerrarPopup">Cerrar</button>
+  </div>
+
+  <script>
+    const carta = document.getElementById("carta");
+    const cerrar = document.getElementById("cerrar");
+    const game = document.getElementById("heartGame");
+    const heart = document.getElementById("fillHeart");
+    const popup = document.getElementById("popup");
+    const cerrarPopup = document.getElementById("cerrarPopup");
+
+    let fillLevel = 100;
+    let pressing = false;
+    let fillIntervalId = null;
+    let drainIntervalId = null;
+
+    carta.addEventListener("click", (e) => {
+      if (e.target.id !== "cerrar") carta.classList.toggle("open");
+    });
+    cerrar.addEventListener("click", (e) => {
+      e.stopPropagation();
+      carta.classList.remove("open");
+    });
+
+    function applyClip(level) {
+      heart.style.clipPath = `inset(${level}% 0 0 0)`;
+    }
+
+    function startFilling() {
+      if (fillIntervalId) return;
+      fillIntervalId = setInterval(() => {
+        if (pressing && fillLevel > 0) {
+          fillLevel = Math.max(0, fillLevel - 1.5);
+          applyClip(fillLevel);
+          if (fillLevel <= 0) {
+            clearInterval(fillIntervalId);
+            fillIntervalId = null;
+            showPopup();
+          }
+        } else {
+          clearInterval(fillIntervalId);
+          fillIntervalId = null;
+        }
+      }, 60);
+    }
+
+    function startDraining() {
+      if (drainIntervalId) return;
+      drainIntervalId = setInterval(() => {
+        if (!pressing && fillLevel < 100) {
+          fillLevel = Math.min(100, fillLevel + 0.8);
+          applyClip(fillLevel);
+          if (fillLevel >= 100) {
+            clearInterval(drainIntervalId);
+            drainIntervalId = null;
+          }
+        } else {
+          clearInterval(drainIntervalId);
+          drainIntervalId = null;
+        }
+      }, 120);
+    }
+
+    game.addEventListener("mousedown", (e) => {
+      if (popup.classList.contains("show")) return;
+      pressing = true;
+      if (drainIntervalId) { clearInterval(drainIntervalId); drainIntervalId = null; }
+      startFilling();
+    });
+
+    game.addEventListener("touchstart", (e) => {
+      e.preventDefault();
+      if (popup.classList.contains("show")) return;
+      pressing = true;
+      if (drainIntervalId) { clearInterval(drainIntervalId); drainIntervalId = null; }
+      startFilling();
+    }, {passive:false});
+
+    window.addEventListener("mouseup", () => {
+      if (!pressing) return;
+      pressing = false;
+      if (fillIntervalId) { clearInterval(fillIntervalId); fillIntervalId = null; }
+      startDraining();
+    });
+
+    window.addEventListener("touchend", () => {
+      if (!pressing) return;
+      pressing = false;
+      if (fillIntervalId) { clearInterval(fillIntervalId); fillIntervalId = null; }
+      startDraining();
+    });
+
+    function showPopup() {
+      if (fillIntervalId) clearInterval(fillIntervalId);
+      if (drainIntervalId) clearInterval(drainIntervalId);
+      pressing = false;
+      popup.classList.add("show");
+    }
+
+    cerrarPopup.addEventListener("click", () => {
+      popup.classList.remove("show");
+      fillLevel = 100;
+      applyClip(fillLevel);
+      if (fillIntervalId) clearInterval(fillIntervalId);
+      if (drainIntervalId) clearInterval(drainIntervalId);
+      pressing = false;
+    });
+
+    function crearCorazon() {
+      const h = document.createElement("div");
+      h.className = "heart-float";
+      h.innerText = "💙";
+      h.style.left = Math.random() * 100 + "vw";
+      h.style.animationDuration = 4 + Math.random() * 4 + "s";
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 7000);
+    }
+    setInterval(crearCorazon, 500);
+    applyClip(fillLevel);
+  </script>
+</body>
+</html>
